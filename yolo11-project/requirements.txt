@@ -1,0 +1,32 @@
+# AI-Based Multi-Object Detection System - Dependencies
+# Python >= 3.9 required
+
+# Core deep learning
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.3.0         # YOLO11 support
+
+# Computer vision
+opencv-python>=4.8.0
+Pillow>=10.0.0
+numpy>=1.24.0
+
+# Data & visualization
+pandas>=2.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+scikit-learn>=1.3.0
+
+# Dataset utilities
+tqdm>=4.65.0
+pyyaml>=6.0
+pycocotools>=2.0.7
+
+# API / deployment (optional)
+fastapi>=0.104.0
+uvicorn>=0.23.0
+python-multipart>=0.0.6
+
+# Experiment tracking (optional)
+# wandb>=0.16.0
+# tensorboard>=2.14.0

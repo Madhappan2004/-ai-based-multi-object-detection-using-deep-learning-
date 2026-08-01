@@ -1,0 +1,51 @@
+# YOLO11l Training Configuration
+# AI-Based Multi-Object Detection System - Final Year Project
+
+# Model
+pretrained: yolo11l.pt          # Pretrained YOLO11l weights (transfer learning)
+
+# Dataset
+data: datasets/custom.yaml      # Path to dataset YAML file
+
+# Training hyperparameters
+epochs: 100                     # Total training epochs
+imgsz: 640                      # Input image size (pixels)
+batch: 16                       # Batch size (adjust based on GPU VRAM)
+workers: 8                      # DataLoader worker threads
+
+# Optimizer
+lr0: 0.01                       # Initial learning rate
+lrf: 0.01                       # Final learning rate ratio (lr0 * lrf)
+momentum: 0.937                 # SGD momentum
+weight_decay: 0.0005            # L2 regularization
+
+# Warmup
+warmup_epochs: 3                # Warmup epochs
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+# Loss weights
+box: 7.5                        # Box loss gain
+cls: 0.5                        # Classification loss gain
+dfl: 1.5                        # DFL loss gain
+
+# Training output
+project: runs/train
+name: yolo11l_custom
+save_period: 10                 # Save checkpoint every N epochs
+patience: 50                    # Early stopping patience
+
+# Augmentation
+mosaic: 1.0                     # Mosaic augmentation probability
+mixup: 0.1                      # MixUp augmentation probability
+copy_paste: 0.1                 # Copy-paste augmentation
+flipud: 0.0                     # Vertical flip probability
+fliplr: 0.5                     # Horizontal flip probability
+degrees: 0.0                    # Rotation range (degrees)
+translate: 0.1                  # Translation range (fraction)
+scale: 0.5                      # Scale range
+shear: 0.0                      # Shear range
+perspective: 0.0                # Perspective distortion
+hsv_h: 0.015                    # Hue augmentation
+hsv_s: 0.7                      # Saturation augmentation
+hsv_v: 0.4                      # Value augmentation
